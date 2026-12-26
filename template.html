@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  /><title>Retail Lab · Sales performance</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f3f5f7;
+      color: #172942;
+      font:
+        14px "Segoe UI",
+        Arial;
+    }
+    header {
+      background: #10263c;
+      color: white;
+    }
+    nav,
+    main {
+      max-width: 1230px;
+      margin: auto;
+      padding: 0 4%;
+    }
+    nav,
+    .line,
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    nav {
+      height: 70px;
+    }
+    nav strong {
+      font-size: 20px;
+      letter-spacing: -0.6px;
+      margin-right: 4%;
+    }
+    nav strong i {
+      color: #5ee4bc;
+      font-style: normal;
+    }
+    nav a {
+      color: #b7cadb;
+      text-decoration: none;
+      padding: 9px 14px;
+    }
+    nav a.on {
+      background: #284159;
+      color: white;
+      border-radius: 7px;
+    }
+    nav span {
+      margin-left: auto;
+      color: #c8d6e3;
+    }
+    main {
+      padding-bottom: 42px;
+    }
+    .line {
+      justify-content: space-between;
+    }
+    h1 {
+      letter-spacing: -1.2px;
+      font-size: 32px;
+      margin: 4px 0 6px;
+    }
+    h2 {
+      font-size: 17px;
+      margin: 0 0 8px;
+    }
+    small,
+    .muted,
+    footer {
+      color: #5b6e81;
+      font-size: 13px;
+    }
+    label {
+      font-weight: 700;
+      color: #087864;
+      font-size: 11px;
+      letter-spacing: 1.6px;
+    }
+    button,
+    select,
+    input {
+      font: inherit;
+      padding: 10px 13px;
+      border-radius: 7px;
+      border: 1px solid #d4dbe3;
+      background: white;
+      color: inherit;
+      cursor: pointer;
+    }
+    button:hover,
+    select:hover {
+      border-color: #078675;
+    }
+    .primary {
+      background: #086e62;
+      color: white;
+      border-color: #086e62;
+    }
+    .cards,
+    .panels {
+      display: grid;
+      gap: 16px;
+      margin: 18px 0;
+      grid-template-columns: repeat(4, 1fr);
+    }
+    article {
+      background: white;
+      border: 1px solid #dfe5eb;
+      border-radius: 13px;
+      padding: 21px;
+      min-width: 0;
+    }
+    b.big {
+      font-size: 29px;
+      letter-spacing: -1px;
+      display: block;
+      margin: 8px 0;
+    }
+    .cards article:first-child {
+      background: #11344a;
+      color: white;
+    }
+    .cards article:first-child small {
+      color: #d6e1ee;
+    }
+    .panels {
+      grid-template-columns: 1.7fr 1fr;
+    }
+    .up,
+    .down {
+      color: #08765a;
+      background: #e0f6eb;
+      font-weight: 600;
+      border-radius: 5px;
+      font-size: 12px;
+      padding: 3px 6px;
+    }
+    .down {
+      background: #ffede6;
+      color: #ae4626;
+    }
+    svg {
+      width: 100%;
+      display: block;
+      margin-top: 15px;
+    }
+    text {
+      fill: #687b8f;
+      font:
+        12px "Segoe UI",
+        Arial;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      font-variant-numeric: tabular-nums;
+    }
+    td,
+    th {
+      padding: 12px 9px;
+      text-align: right;
+      border-bottom: 1px solid #e8edf0;
+      white-space: nowrap;
+    }
+    th {
+      color: #5b6e81;
+      font-size: 12px;
+      background: #f6f8fa;
+    }
+    td:first-child,
+    th:first-child {
+      text-align: left;
+    }
+    td:first-child {
+      font-weight: 600;
+    }
+    .bar {
+      background: #edf2f5;
+      height: 10px;
+      border-radius: 4px;
+      margin: 7px 0 17px;
+      overflow: hidden;
+    }
+    .bar div {
+      background: #0e9987;
+      height: 100%;
+    }
+    footer {
+      margin: 24px 0;
+      line-height: 1.6;
+    }
+    .controls {
+      gap: 7px;
+    }
+    .scroll {
+      overflow: auto;
+    }
+    input {
+      flex: 1;
+      min-width: 180px;
+      cursor: text;
+      padding: 14px;
+    }
+    .examples button {
+      font-size: 13px;
+      background: #eef7f5;
+      border: 0;
+      margin: 10px 4px 0 0;
+      color: #08695d;
+    }
+    pre {
+      white-space: pre-wrap;
+      background: #10263c;
+      color: #cbf3e9;
+      padding: 18px;
+      border-radius: 9px;
+    }
+    summary {
+      cursor: pointer;
+      margin-top: 17px;
+    }
+    #answer {
+      margin-top: 18px;
+    }
+    p {
+      line-height: 1.6;
+    }
+    @media (max-width: 850px) {
+      .cards,
+      .panels {
+        grid-template-columns: 1fr 1fr;
+      }
+      nav span {
+        display: none;
+      }
+      .panels {
+        grid-template-columns: 1fr;
+      }
+      article {
+        padding: 15px;
+      }
+      b.big {
+        font-size: 22px;
+      }
+      nav {
+        gap: 0;
+      }
+      nav a {
+        padding: 7px;
+      }
+      nav strong {
+        font-size: 17px;
+      }
+      h1 {
+        font-size: 27px;
+      }
+    }
+  </style>
+  <header>
+    <nav>
+      <strong>Retail Lab</strong><span>Yogesh Gupta &nbsp; / &nbsp; Portfolio</span>
+    </nav>
+  </header>
+  <main>
+    <div class="line" style="margin: 30px 0 22px">
+      <div>
+        <label>INDIA &nbsp; / &nbsp; CONSUMER ELECTRONICS</label>
+        <h1 id="title"></h1>
+        <small id="sub"></small>
+      </div>
+      <div class="controls" id="filters"></div>
+    </div>
+    <div id="app"></div>
+    <footer>
+      Simulated retail data &nbsp; • &nbsp; January 2024 – December 2025 &nbsp; • &nbsp; INR,
+      excluding GST<br />Net sales exclude cancellations and returns. Contribution deducts product
+      cost, channel fees and shipping, before fixed expenses. Return rate uses shipped orders.
+    </footer>
+  </main>
+  <script>
+    const data = DATASET,
+
+      $ = (id) => document.getElementById(id),
+      fmt = (n) => n.toLocaleString("en-IN"),
+      money = (n) => (n < 0 ? "−" : "") + "₹" + fmt(Math.abs(n)),
+      short = (n) =>
+        Math.abs(n) >= 100000
+          ? (n < 0 ? "−" : "") + "₹" + (Math.abs(n) / 100000).toFixed(2) + " L"
+          : money(n),
+      pct = (n) => n.toFixed(1) + "%",
+      months = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" "),
+      dims = ["year", "month", "region", "channel", "category", "product", "city"],
+      metrics = ["revenue", "profit", "orders", "returns", "margin", "rate"],
+      names = [
+        "Net sales",
+        "Contribution",
+        "Kept orders",
+        "Returns",
+        "Contribution margin",
+        "Return rate",
+      ],
+      values = (i) => [...new Set(data.map((r) => r[i]))].sort();
+
+    function total(rows) {
+      let a = [0, 0, 0, 0];
+      for (let r of rows) for (let i = 0; i < 4; i++) a[i] += r[i + 7];
+      return [...a, (100 * a[1]) / a[0] || 0, (100 * a[3]) / (a[2] + a[3]) || 0];
+    }
+    function group(rows, i) {
+      return [...new Set(rows.map((r) => r[i]))]
+        .map((k) => [k, total(rows.filter((r) => r[i] === k))])
+        .sort((a, b) => b[1][0] - a[1][0]);
+    }
+    function show(v, i) {
+      return i < 2 ? money(v) : i < 4 ? fmt(v) : pct(v);
+    }
+    function delta(v) {
+      return (
+        '<span class="' +
+        (v < 0 ? "down" : "up") +
+        '">' +
+        (v > 0 ? "+" : "") +
+        v.toFixed(1) +
+        "</span>"
+      );
+    }
+    function bars(g, i) {
+      let max = Math.max(...g.map((x) => Math.abs(x[1][i])), 1);
+      return g
+        .map(
+          ([k, t]) =>
+            "<div class=line><span>" +
+            k +
+            "</span><b>" +
+            show(t[i], i) +
+            '</b></div><div class=bar><div style="width:' +
+            (Math.abs(t[i]) * 100) / max +
+            "%;background:" +
+            (t[i] < 0 ? "#cb6b46" : "#0e9987") +
+            '"></div></div>',
+        )
+        .join("");
+    }
+    function chart(rows, prev) {
+      let series = [rows, prev].map((set) =>
+          months.map((m, i) => total(set.filter((r) => r[1] == i + 1))[0]),
+        ),
+        max = Math.max(...series.flat(), 1) * 1.1,
+        x = (i) => 63 + i * 48,
+        y = (v) => 195 - (v * 173) / max;
+      return (
+        '<svg viewBox="0 0 620 227">' +
+        Array.from(
+          { length: 5 },
+          (_, i) =>
+            '<path stroke="#e5ebef" d="M62 ' +
+            y((max * i) / 4) +
+            'H602"/><text x="0" y="' +
+            (y((max * i) / 4) + 4) +
+            '">' +
+            ((max * i) / 400000).toFixed(1) +
+            " L</text>",
+        ).join("") +
+        months.map((m, i) => '<text x="' + (x(i) - 10) + '" y="219">' + m + "</text>").join("") +
+        [1, 0]
+          .map(
+            (j) =>
+              '<polyline fill="none" stroke="' +
+              (j ? "#a2afc4" : "#008872") +
+              '" stroke-width="3" ' +
+              (j ? 'stroke-dasharray="6 5"' : "") +
+              ' points="' +
+              series[j].map((v, i) => x(i) + "," + y(v)).join(" ") +
+              '"/>' +
+              series[j]
+                .map(
+                  (v, i) =>
+                    '<circle cx="' +
+                    x(i) +
+                    '" cy="' +
+                    y(v) +
+                    '" r="4" fill="' +
+                    (j ? "#a2afc4" : "#008872") +
+                    '"><title>' +
+                    months[i] +
+                    " " +
+                    (2025 - j) +
+                    " • " +
+                    money(v) +
+                    "</title></circle>",
+                )
+                .join(""),
+          )
+          .join("") +
+        "</svg>"
+      );
+    }
+    let download;
+    function dashboard() {
+      $("title").textContent = "Sales performance";
+      $("sub").textContent = "January – December 2025   /   Compared with 2024";
+      $("filters").innerHTML =
+        [2, 3, 4]
+          .map(
+            (i) =>
+              '<select aria-label="' +
+              dims[i] +
+              '" id=f' +
+              i +
+              '><option value="">All ' +
+              ["regions", "channels", "categories"][i - 2] +
+              "</option>" +
+              values(i)
+                .map((k) => "<option>" + k + "</option>")
+                .join("") +
+              "</select>",
+          )
+          .join("") + "<button id=reset>Reset</button>";
+      $("filters").onchange = paint;
+      $("reset").onclick = () => {
+        document.querySelectorAll("select").forEach((s) => (s.value = ""));
+        paint();
+      };
+      paint();
+    }
+    function paint(dim = 2) {
+      if (typeof dim != "number") dim = 2;
+      let rows = data.filter((r) =>
+          [2, 3, 4].every((i) => !$("f" + i).value || $("f" + i).value == r[i]),
+        ),
+        now = rows.filter((r) => r[0] == 2025),
+        prev = rows.filter((r) => r[0] == 2024),
+        a = total(now),
+        b = total(prev),
+        g = group(now, dim),
+        channels = group(now, 3),
+        best = channels.slice().sort((a, b) => b[1][4] - a[1][4])[0];
+      download = [[dims[dim], ...names], ...g.map(([k, t]) => [k, ...t.map((v) => +v.toFixed(2))])];
+      $("app").innerHTML =
+        "<div class=cards>" +
+        [0, 1, 4, 2]
+          .map(
+            (i) =>
+              "<article><small>" +
+              names[i] +
+              "</small><b class=big>" +
+              (i < 2 ? short(a[i]) : show(a[i], i)) +
+              "</b>" +
+              (i != 4 && b[i] <= 0
+                ? "Prior " + show(b[i], i)
+                : delta(i == 4 ? a[i] - b[i] : 100 * (a[i] / b[i] - 1)) +
+                  " <small>" +
+                  (i == 4 ? "pp" : "%") +
+                  " vs 2024</small>") +
+              "</article>",
+          )
+          .join("") +
+        '</div><div class=panels><article><h2>Monthly net sales</h2><small><b style="color:#078674">━ 2025</b> &nbsp; ┄ 2024 &nbsp; · &nbsp; ₹ lakh</small>' +
+        chart(now, prev) +
+        "</article><article><h2>Sales by channel</h2><p class=muted>2025 · Net of returns</p>" +
+        bars(channels, 0) +
+        "<p class=muted>" +
+        best[0] +
+        " " +
+        (channels.length > 1 ? "leads on margin at " : "margin is ") +
+        pct(best[1][4]) +
+        '.</p></article></div><article><div class=line style="margin-bottom:14px"><h2>Performance breakdown</h2><div><select aria-label="Breakdown" onchange="paint(+this.value)">' +
+        [2, 6, 4, 5, 3]
+          .map(
+            (i) =>
+              "<option value=" + i + (dim == i ? " selected" : "") + ">By " + dims[i] + "</option>",
+          )
+          .join("") +
+        '</select> <button onclick="save()">↓ CSV</button></div></div><div class=scroll><table><tr><th>2025</th>' +
+        names.map((n) => "<th>" + n + "</th>").join("") +
+        "</tr>" +
+        g
+          .map(
+            ([k, t]) =>
+              "<tr><td>" +
+              k +
+              "</td>" +
+              t.map((v, i) => "<td>" + show(v, i) + "</td>").join("") +
+              "</tr>",
+          )
+          .join("") +
+        "</table></div></article>";
+    }
+    function save() {
+      let a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([download.map((r) => r.join(",")).join("\n")]));
+      a.download = "retail-analysis.csv";
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    }
+    dashboard();
+  </script>
+</html>

@@ -1,0 +1,15 @@
+Net Sales = SUM(Orders[revenue])
+
+Contribution = SUM(Orders[profit])
+
+Contribution Margin = DIVIDE([Contribution], [Net Sales])
+
+Kept Orders = CALCULATE(COUNTROWS(Orders), Orders[status] = "Kept")
+
+Returned Orders = CALCULATE(COUNTROWS(Orders), Orders[status] = "Returned")
+
+Return Rate = DIVIDE([Returned Orders], [Returned Orders] + [Kept Orders])
+
+Previous Sales = VAR Y = SELECTEDVALUE(Orders[year]) RETURN CALCULATE([Net Sales], Orders[year] = Y - 1)
+
+Sales Growth = DIVIDE([Net Sales] - [Previous Sales], [Previous Sales])
