@@ -6,7 +6,7 @@
 
 Should we invest more in marketplace promotions?
 
-Open **index.html** in Chrome after extracting the entire folder. Choose Marketplace, then Wearables. Switch the breakdown to product and download the CSV. Reset to see all sales.
+Open **index.html** in Chrome after extracting the entire folder. Select **Contribution margin** to compare monthly margins with the previous year. Choose Marketplace, then Wearables. Switch the breakdown to product and download the CSV. Reset to see all sales.
 
 
 
@@ -37,3 +37,5 @@ Prices, promotions, seasonality, fees, regional mix and return probabilities are
 ## Browser check
 
 In this folder, run `npm install --no-save --package-lock=false playwright` and `node browser-check.cjs` with Google Chrome installed. Supply the published URL as an argument to test it instead of the local file.
+
+Font and icon licences are in [THIRD_PARTY.txt](THIRD_PARTY.txt).

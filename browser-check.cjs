@@ -11,11 +11,19 @@ async function check() {
     p.setDefaultTimeout(10000);
     const click = (name) => p.getByRole("button", { name, exact: true }).click();
     const shot = async () => {
+      if (!process.argv[2]) await p.evaluate(() => document.fonts.ready);
       if (!process.argv[2]) await p.screenshot({ path: "preview.png", fullPage: true });
     };
+    p.on("pageerror", (e) => console.warn(e.message));
     await p.goto(process.argv[2] || pathToFileURL(process.cwd() + "/index.html").href);
     await p.waitForSelector(".big");
     await shot();
+    await p.locator(".kpi").nth(1).click();
+    assert.match(await p.innerText(".mid"), /Contribution trend/);
+    await p.locator(".plot rect").first().hover();
+    assert.match(await p.innerText("#tip"), /Jan/);
+    await p.click("#reset");
+
     await p.selectOption("#f3", "Marketplace");
     await p.selectOption("#f4", "Wearables");
     assert.equal((await p.locator(".big").allTextContents())[2], "4.8%");
